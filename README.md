@@ -20,6 +20,7 @@ The Checker Service performs HTTP health checks on URLs and returns:
 
 - Go 1.25+
 - [pulse-check-apis](https://github.com/impruthvi/pulse-check-apis)
+- OpenTelemetry Collector (optional, for tracing)
 
 ## Installation
 
@@ -31,6 +32,20 @@ cd pulse-check-checker
 # Download dependencies
 go mod download
 ```
+
+## Configuration
+
+Create a `.env` file (optional):
+
+```env
+OTLP_ENDPOINT=localhost:4317
+```
+
+### Environment Variables
+
+| Variable | Description | Default | Required |
+|----------|-------------|---------|----------|
+| `OTLP_ENDPOINT` | OpenTelemetry collector endpoint | `localhost:4317` | ❌ |
 
 ## Running the Service
 
